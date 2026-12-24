@@ -1,0 +1,747 @@
+{
+  "id": "10.3390/nano11030609",
+  "title": "Improving the Stability of High-Voltage Lithium Cobalt Oxide with a Multifunctional Electrolyte Additive: Interfacial Analyses",
+  "label": "Liao 等 · DDDT 电解液",
+  "filename": "liao-2021-nano11030609.pdf",
+  "doi": "10.3390/nano11030609",
+  "source_url": "https://doi.org/10.3390/nano11030609",
+  "license": "CC BY 4.0",
+  "extraction_method": "manual",
+  "formulations": [
+    {
+      "id": "#5",
+      "name": "#5 · 无 DDDT 对照",
+      "groups": [
+        {
+          "name": "电解液组成",
+          "fields": [
+            {
+              "id": "dddt",
+              "name": "DDDT 添加量",
+              "value": "0",
+              "unit": "wt.%",
+              "evidence": {
+                "page": 3,
+                "bbox": [
+                  0.7191506,
+                  0.562,
+                  0.0132868,
+                  0.0122916
+                ],
+                "quote": "0"
+              }
+            },
+            {
+              "id": "lipf6",
+              "name": "LiPF₆ 浓度",
+              "value": "1.15",
+              "unit": "mol/L",
+              "evidence": {
+                "page": 3,
+                "bbox": [
+                  0.8526655,
+                  0.5619467,
+                  0.0315578,
+                  0.0123449
+                ],
+                "quote": "1.15"
+              }
+            },
+            {
+              "id": "ec",
+              "name": "溶剂配比 · EC",
+              "value": "20",
+              "unit": "",
+              "evidence": {
+                "page": 3,
+                "bbox": [
+                  0.3993567,
+                  0.562,
+                  0.021014,
+                  0.0122916
+                ],
+                "quote": "20"
+              }
+            },
+            {
+              "id": "pc",
+              "name": "溶剂配比 · PC",
+              "value": "10",
+              "unit": "",
+              "evidence": {
+                "page": 3,
+                "bbox": [
+                  0.4699099,
+                  0.5619467,
+                  0.0203512,
+                  0.0123449
+                ],
+                "quote": "10"
+              }
+            },
+            {
+              "id": "dec",
+              "name": "溶剂配比 · DEC",
+              "value": "30",
+              "unit": "",
+              "evidence": {
+                "page": 3,
+                "bbox": [
+                  0.5391074,
+                  0.562,
+                  0.021029,
+                  0.0122916
+                ],
+                "quote": "30"
+              }
+            },
+            {
+              "id": "pp",
+              "name": "溶剂配比 · PP",
+              "value": "40",
+              "unit": "",
+              "evidence": {
+                "page": 3,
+                "bbox": [
+                  0.6088021,
+                  0.5619467,
+                  0.0212248,
+                  0.0123449
+                ],
+                "quote": "40"
+              }
+            }
+          ]
+        },
+        {
+          "name": "测试条件",
+          "fields": [
+            {
+              "id": "voltage",
+              "name": "全电池电压范围",
+              "value": "3.0–4.5",
+              "unit": "V",
+              "evidence": {
+                "page": 4,
+                "bbox": [
+                  0.6465929,
+                  0.3535912,
+                  0.0841505,
+                  0.0131886
+                ],
+                "quote": "3.0 to 4.5 V"
+              }
+            },
+            {
+              "id": "charging",
+              "name": "充电倍率",
+              "value": "0.7",
+              "unit": "C",
+              "evidence": {
+                "page": 4,
+                "bbox": [
+                  0.9005357,
+                  0.4279663,
+                  0.0417037,
+                  0.0133661
+                ],
+                "quote": "0.7 C"
+              }
+            },
+            {
+              "id": "cycle_protocol",
+              "name": "循环温度与圈数",
+              "value": "25 °C × 250 圈；45 °C × 150 圈",
+              "unit": "",
+              "evidence": {
+                "page": 4,
+                "bbox": [
+                  0.3786048,
+                  0.4426756,
+                  0.3444741,
+                  0.0158748
+                ],
+                "quote": "250 and 150 times) were tested at 25 and 45 ◦C"
+              }
+            }
+          ]
+        },
+        {
+          "name": "性能指标",
+          "fields": [
+            {
+              "id": "retention_25",
+              "name": "25 °C · 250 圈容量保持率",
+              "value": "62.1",
+              "unit": "%",
+              "evidence": {
+                "page": 9,
+                "bbox": [
+                  0.768613,
+                  0.5815196,
+                  0.0486414,
+                  0.0133661
+                ],
+                "quote": "62.1%"
+              }
+            },
+            {
+              "id": "retention_45",
+              "name": "45 °C · 150 圈容量保持率",
+              "value": "52.5",
+              "unit": "%",
+              "evidence": {
+                "page": 9,
+                "bbox": [
+                  0.507297,
+                  0.6262511,
+                  0.0492125,
+                  0.0133661
+                ],
+                "quote": "52.5%"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "#6",
+      "name": "#6 · 0.5 wt.% DDDT",
+      "groups": [
+        {
+          "name": "电解液组成",
+          "fields": [
+            {
+              "id": "dddt",
+              "name": "DDDT 添加量",
+              "value": "0.5",
+              "unit": "wt.%",
+              "evidence": {
+                "page": 3,
+                "bbox": [
+                  0.7135022,
+                  0.5750171,
+                  0.0244934,
+                  0.0122916
+                ],
+                "quote": "0.5"
+              }
+            },
+            {
+              "id": "lipf6",
+              "name": "LiPF₆ 浓度",
+              "value": "1.15",
+              "unit": "mol/L",
+              "evidence": {
+                "page": 3,
+                "bbox": [
+                  0.8526655,
+                  0.5749638,
+                  0.0315578,
+                  0.0123449
+                ],
+                "quote": "1.15"
+              }
+            },
+            {
+              "id": "ec",
+              "name": "溶剂配比 · EC",
+              "value": "20",
+              "unit": "",
+              "evidence": {
+                "page": 3,
+                "bbox": [
+                  0.3993567,
+                  0.5750171,
+                  0.021014,
+                  0.0122916
+                ],
+                "quote": "20"
+              }
+            },
+            {
+              "id": "pc",
+              "name": "溶剂配比 · PC",
+              "value": "10",
+              "unit": "",
+              "evidence": {
+                "page": 3,
+                "bbox": [
+                  0.4699099,
+                  0.5749638,
+                  0.0203512,
+                  0.0123449
+                ],
+                "quote": "10"
+              }
+            },
+            {
+              "id": "dec",
+              "name": "溶剂配比 · DEC",
+              "value": "30",
+              "unit": "",
+              "evidence": {
+                "page": 3,
+                "bbox": [
+                  0.5391074,
+                  0.5750171,
+                  0.021029,
+                  0.0122916
+                ],
+                "quote": "30"
+              }
+            },
+            {
+              "id": "pp",
+              "name": "溶剂配比 · PP",
+              "value": "40",
+              "unit": "",
+              "evidence": {
+                "page": 3,
+                "bbox": [
+                  0.6088021,
+                  0.5749638,
+                  0.0212248,
+                  0.0123449
+                ],
+                "quote": "40"
+              }
+            }
+          ]
+        },
+        {
+          "name": "测试条件",
+          "fields": [
+            {
+              "id": "voltage",
+              "name": "全电池电压范围",
+              "value": "3.0–4.5",
+              "unit": "V",
+              "evidence": {
+                "page": 4,
+                "bbox": [
+                  0.6465929,
+                  0.3535912,
+                  0.0841505,
+                  0.0131886
+                ],
+                "quote": "3.0 to 4.5 V"
+              }
+            },
+            {
+              "id": "charging",
+              "name": "充电倍率",
+              "value": "0.7",
+              "unit": "C",
+              "evidence": {
+                "page": 4,
+                "bbox": [
+                  0.9005357,
+                  0.4279663,
+                  0.0417037,
+                  0.0133661
+                ],
+                "quote": "0.7 C"
+              }
+            },
+            {
+              "id": "cycle_protocol",
+              "name": "循环温度与圈数",
+              "value": "25 °C × 250 圈；45 °C × 150 圈",
+              "unit": "",
+              "evidence": {
+                "page": 4,
+                "bbox": [
+                  0.3786048,
+                  0.4426756,
+                  0.3444741,
+                  0.0158748
+                ],
+                "quote": "250 and 150 times) were tested at 25 and 45 ◦C"
+              }
+            }
+          ]
+        },
+        {
+          "name": "性能指标",
+          "fields": [
+            {
+              "id": "retention_25",
+              "name": "25 °C · 250 圈容量保持率",
+              "value": "77.7",
+              "unit": "%",
+              "evidence": {
+                "page": 9,
+                "bbox": [
+                  0.3247012,
+                  0.5367881,
+                  0.0485258,
+                  0.0133661
+                ],
+                "quote": "77.7%"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "#7",
+      "name": "#7 · 1 wt.% DDDT",
+      "groups": [
+        {
+          "name": "电解液组成",
+          "fields": [
+            {
+              "id": "dddt",
+              "name": "DDDT 添加量",
+              "value": "1",
+              "unit": "wt.%",
+              "evidence": {
+                "page": 3,
+                "bbox": [
+                  0.7196176,
+                  0.5879809,
+                  0.012112,
+                  0.0121639
+                ],
+                "quote": "1"
+              }
+            },
+            {
+              "id": "lipf6",
+              "name": "LiPF₆ 浓度",
+              "value": "1.15",
+              "unit": "mol/L",
+              "evidence": {
+                "page": 3,
+                "bbox": [
+                  0.8526655,
+                  0.5879809,
+                  0.0315578,
+                  0.0123449
+                ],
+                "quote": "1.15"
+              }
+            },
+            {
+              "id": "ec",
+              "name": "溶剂配比 · EC",
+              "value": "20",
+              "unit": "",
+              "evidence": {
+                "page": 3,
+                "bbox": [
+                  0.3993567,
+                  0.5880342,
+                  0.021014,
+                  0.0122916
+                ],
+                "quote": "20"
+              }
+            },
+            {
+              "id": "pc",
+              "name": "溶剂配比 · PC",
+              "value": "10",
+              "unit": "",
+              "evidence": {
+                "page": 3,
+                "bbox": [
+                  0.4699099,
+                  0.5879809,
+                  0.0203512,
+                  0.0123449
+                ],
+                "quote": "10"
+              }
+            },
+            {
+              "id": "dec",
+              "name": "溶剂配比 · DEC",
+              "value": "30",
+              "unit": "",
+              "evidence": {
+                "page": 3,
+                "bbox": [
+                  0.5391074,
+                  0.5880342,
+                  0.021029,
+                  0.0122916
+                ],
+                "quote": "30"
+              }
+            },
+            {
+              "id": "pp",
+              "name": "溶剂配比 · PP",
+              "value": "40",
+              "unit": "",
+              "evidence": {
+                "page": 3,
+                "bbox": [
+                  0.6088021,
+                  0.5879809,
+                  0.0212248,
+                  0.0123449
+                ],
+                "quote": "40"
+              }
+            }
+          ]
+        },
+        {
+          "name": "测试条件",
+          "fields": [
+            {
+              "id": "voltage",
+              "name": "全电池电压范围",
+              "value": "3.0–4.5",
+              "unit": "V",
+              "evidence": {
+                "page": 4,
+                "bbox": [
+                  0.6465929,
+                  0.3535912,
+                  0.0841505,
+                  0.0131886
+                ],
+                "quote": "3.0 to 4.5 V"
+              }
+            },
+            {
+              "id": "charging",
+              "name": "充电倍率",
+              "value": "0.7",
+              "unit": "C",
+              "evidence": {
+                "page": 4,
+                "bbox": [
+                  0.9005357,
+                  0.4279663,
+                  0.0417037,
+                  0.0133661
+                ],
+                "quote": "0.7 C"
+              }
+            },
+            {
+              "id": "cycle_protocol",
+              "name": "循环温度与圈数",
+              "value": "25 °C × 250 圈；45 °C × 150 圈",
+              "unit": "",
+              "evidence": {
+                "page": 4,
+                "bbox": [
+                  0.3786048,
+                  0.4426756,
+                  0.3444741,
+                  0.0158748
+                ],
+                "quote": "250 and 150 times) were tested at 25 and 45 ◦C"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "#8",
+      "name": "#8 · 2 wt.% DDDT",
+      "groups": [
+        {
+          "name": "电解液组成",
+          "fields": [
+            {
+              "id": "dddt",
+              "name": "DDDT 添加量",
+              "value": "2",
+              "unit": "wt.%",
+              "evidence": {
+                "page": 3,
+                "bbox": [
+                  0.7189548,
+                  0.6010513,
+                  0.0135278,
+                  0.0121106
+                ],
+                "quote": "2"
+              }
+            },
+            {
+              "id": "lipf6",
+              "name": "LiPF₆ 浓度",
+              "value": "1.15",
+              "unit": "mol/L",
+              "evidence": {
+                "page": 3,
+                "bbox": [
+                  0.8526655,
+                  0.6009981,
+                  0.0315578,
+                  0.0123449
+                ],
+                "quote": "1.15"
+              }
+            },
+            {
+              "id": "ec",
+              "name": "溶剂配比 · EC",
+              "value": "20",
+              "unit": "",
+              "evidence": {
+                "page": 3,
+                "bbox": [
+                  0.3993567,
+                  0.6010513,
+                  0.021014,
+                  0.0122916
+                ],
+                "quote": "20"
+              }
+            },
+            {
+              "id": "pc",
+              "name": "溶剂配比 · PC",
+              "value": "10",
+              "unit": "",
+              "evidence": {
+                "page": 3,
+                "bbox": [
+                  0.4699099,
+                  0.6009981,
+                  0.0203512,
+                  0.0123449
+                ],
+                "quote": "10"
+              }
+            },
+            {
+              "id": "dec",
+              "name": "溶剂配比 · DEC",
+              "value": "30",
+              "unit": "",
+              "evidence": {
+                "page": 3,
+                "bbox": [
+                  0.5391074,
+                  0.6010513,
+                  0.021029,
+                  0.0122916
+                ],
+                "quote": "30"
+              }
+            },
+            {
+              "id": "pp",
+              "name": "溶剂配比 · PP",
+              "value": "40",
+              "unit": "",
+              "evidence": {
+                "page": 3,
+                "bbox": [
+                  0.6088021,
+                  0.6009981,
+                  0.0212248,
+                  0.0123449
+                ],
+                "quote": "40"
+              }
+            }
+          ]
+        },
+        {
+          "name": "测试条件",
+          "fields": [
+            {
+              "id": "voltage",
+              "name": "全电池电压范围",
+              "value": "3.0–4.5",
+              "unit": "V",
+              "evidence": {
+                "page": 4,
+                "bbox": [
+                  0.6465929,
+                  0.3535912,
+                  0.0841505,
+                  0.0131886
+                ],
+                "quote": "3.0 to 4.5 V"
+              }
+            },
+            {
+              "id": "charging",
+              "name": "充电倍率",
+              "value": "0.7",
+              "unit": "C",
+              "evidence": {
+                "page": 4,
+                "bbox": [
+                  0.9005357,
+                  0.4279663,
+                  0.0417037,
+                  0.0133661
+                ],
+                "quote": "0.7 C"
+              }
+            },
+            {
+              "id": "cycle_protocol",
+              "name": "循环温度与圈数",
+              "value": "25 °C × 250 圈；45 °C × 150 圈",
+              "unit": "",
+              "evidence": {
+                "page": 4,
+                "bbox": [
+                  0.3786048,
+                  0.4426756,
+                  0.3444741,
+                  0.0158748
+                ],
+                "quote": "250 and 150 times) were tested at 25 and 45 ◦C"
+              }
+            }
+          ]
+        },
+        {
+          "name": "性能指标",
+          "fields": [
+            {
+              "id": "retention_25",
+              "name": "25 °C · 250 圈容量保持率",
+              "value": "84.5",
+              "unit": "%",
+              "evidence": {
+                "page": 9,
+                "bbox": [
+                  0.2972419,
+                  0.5666091,
+                  0.0497722,
+                  0.0133661
+                ],
+                "quote": "84.5%"
+              }
+            },
+            {
+              "id": "retention_45",
+              "name": "45 °C · 150 圈容量保持率",
+              "value": "76.4",
+              "unit": "%",
+              "evidence": {
+                "page": 9,
+                "bbox": [
+                  0.5177765,
+                  0.6113406,
+                  0.0478542,
+                  0.0133661
+                ],
+                "quote": "76.4%"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

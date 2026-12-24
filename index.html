@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f7f8">
+  <title>电解液文献核查</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark" data-icon="brand"></span><span>文献核查</span></div>
+    <nav aria-label="工作台视图">
+      <button class="nav-button" id="library-tab">文献库</button>
+      <button class="nav-button current" id="workspace-tab">抽取核查</button>
+      <button class="nav-button" id="gold-tab">人工标准集</button>
+    </nav>
+    <div class="top-actions">
+      <button class="button" id="import"><span data-icon="upload"></span>导入资料</button>
+      <button class="button primary" id="export" title="导出当前文献的人工标准集"><span data-icon="download"></span>导出标准集</button>
+    </div>
+  </header>
+  <main>
+    <section class="overview">
+      <div class="document-heading">
+        <h1 id="view-title">电解液文献核查</h1>
+        <p id="view-description"></p>
+      </div>
+      <div class="stats" id="document-stats" aria-label="核查统计">
+        <div><strong id="total">0</strong><small>字段总数</small></div>
+        <div><strong id="pending">0</strong><small>待核查</small></div>
+        <div><strong id="included">0</strong><small>已入集</small></div>
+      </div>
+    </section>
+    <section id="workspace">
+      <div class="context-bar">
+        <div class="context-title"><label for="context-name">文献</label><select id="context-name" aria-label="选择文献"></select><span class="demo" id="demo-label">模拟数据</span></div>
+        <div class="view-switch" role="group" aria-label="电解液视图">
+          <button type="button" id="compare-tab" aria-controls="compare-panel" aria-pressed="false"><span data-icon="table"></span>多组对比</button>
+          <button type="button" id="detail-tab" aria-controls="split" aria-pressed="false"><span data-icon="layout"></span>单组核查</button>
+        </div>
+      </div>
+      <section class="panel compare" id="compare-panel" aria-labelledby="compare-heading" hidden>
+        <header class="panel-header">
+          <div class="panel-title"><h2 id="compare-heading">配方对比</h2></div>
+          <p class="compare-help">点击数值查看原文</p>
+        </header>
+        <div class="compare-controls">
+          <label class="compare-search"><span data-icon="search"></span><input id="compare-search" type="search" placeholder="搜索组名或编号" aria-label="搜索组名或编号"></label>
+          <div class="compare-actions">
+            <button type="button" class="button" id="compare-selected" aria-pressed="false" disabled><span data-icon="check"></span><span>仅看已选</span></button>
+            <button type="button" class="button" id="compare-columns"><span data-icon="filter"></span><span>选择列</span></button>
+          </div>
+          <span id="compare-results" role="status"></span>
+        </div>
+        <div id="compare-table"></div>
+        <div class="compare-pagination" id="compare-pagination" hidden>
+          <button type="button" class="button" id="compare-prev" aria-label="对比表上一页"><span data-icon="chevron-left"></span></button>
+          <span id="compare-page"></span>
+          <button type="button" class="button" id="compare-next" aria-label="对比表下一页"><span data-icon="chevron-right"></span></button>
+        </div>
+      </section>
+      <div class="split" id="split" hidden>
+        <section class="panel extract">
+          <header class="panel-header">
+            <div class="panel-title"><h2>抽取字段</h2></div>
+            <label class="filter"><span data-icon="filter"></span><select id="status-filter" aria-label="筛选核查状态"><option value="all">全部状态</option><option value="pending">待核查</option><option value="verified">已确认</option><option value="corrected">已修正</option><option value="excluded">已排除</option></select><span data-icon="chevron-down"></span></label>
+          </header>
+          <div class="formulation-bar">
+            <label for="formulation-select">电解液组</label>
+            <select id="formulation-select"></select>
+            <span id="formulation-progress"></span>
+          </div>
+          <div class="fields" id="fields"></div>
+          <footer class="review-bar">
+            <div><small>当前字段</small><strong id="current-field"></strong></div>
+            <div class="review-actions"><button class="button" id="edit"><span data-icon="edit"></span>核查 / 修正</button><button class="button primary" id="confirm"><span data-icon="check"></span>确认入集</button></div>
+          </footer>
+        </section>
+        <section class="panel viewer">
+          <header class="panel-header">
+            <div class="panel-title"><span class="panel-icon" data-icon="file"></span><div><h2>原文证据</h2><p id="file-name"></p></div></div>
+            <div class="pdf-view-actions">
+              <select id="pdf-view-mode" aria-label="PDF 阅读模式"><option value="single">单页</option><option value="continuous">连续滚动</option></select>
+              <a class="icon-button open-pdf" id="open-pdf" target="_blank" rel="noopener" title="在新标签打开原 PDF" aria-label="在新标签打开原 PDF"><span data-icon="external"></span></a>
+            </div>
+          </header>
+          <div class="pdf-toolbar">
+            <div class="pdf-pagination"><button class="icon-button" id="prev" title="上一页" aria-label="上一页"><span data-icon="chevron-left"></span></button><span class="page-current" id="page-number">–</span><span class="page-total">/ <span id="page-count">–</span></span><button class="icon-button" id="next" title="下一页" aria-label="下一页"><span data-icon="chevron-right"></span></button></div>
+            <div class="zoom"><button class="icon-button" id="zoom-out" title="缩小" aria-label="缩小"><span data-icon="minus"></span></button><button class="zoom-value" id="fit" title="适合宽度">100%</button><button class="icon-button" id="zoom-in" title="放大" aria-label="放大"><span data-icon="plus"></span></button></div>
+            <button class="icon-button" id="locate" title="定位当前证据" aria-label="定位当前证据"><span data-icon="target"></span></button>
+          </div>
+          <div class="pdf-scroll" id="pdf-scroll"><div class="paper" id="paper" hidden><canvas id="pdf-canvas" aria-label="PDF 页面"></canvas><div id="pdf-highlight" hidden></div></div><div id="pdf-pages" hidden></div><p class="pdf-message" id="pdf-message">正在加载 PDF…</p></div>
+          <footer class="evidence-bar"><span class="evidence-icon" data-icon="link"></span><div><div class="evidence-title">证据摘录 <span id="evidence-page"></span></div><div class="quote" id="quote"></div></div></footer>
+        </section>
+        <svg id="connector" aria-hidden="true" hidden><defs><marker id="arrowhead" viewBox="0 0 9 9" refX="8" refY="4.5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L9 4.5L0 9L2 4.5Z" fill="currentColor"/></marker></defs><path class="arrow-under"/><path class="arrow-line" marker-end="url(#arrowhead)"/><circle r="3.3" class="arrow-origin"/></svg>
+      </div>
+    </section>
+    <section id="library" class="panel library" aria-label="文献库" hidden>
+      <header class="panel-header">
+        <label class="compare-search"><span data-icon="search"></span><input id="library-search" type="search" placeholder="搜索题名、DOI 或文件名" aria-label="搜索文献"></label>
+        <button class="button" id="export-library"><span data-icon="download"></span>导出跨文献标准集</button>
+      </header>
+      <div id="library-table"></div>
+    </section>
+    <section id="gold" class="panel gold" hidden>
+      <header class="panel-header"><div class="panel-title"><h2>已纳入的人工标注</h2></div><p id="gold-context"></p></header>
+      <div id="gold-table"></div>
+    </section>
+    <footer class="app-footer">标注保存在当前浏览器</footer>
+  </main>
+  <dialog id="columns-dialog">
+    <form id="columns-form">
+      <header class="dialog-header"><h2>选择对比列</h2><button type="button" class="icon-button" data-close="columns-dialog" aria-label="关闭"><span data-icon="x"></span></button></header>
+      <div class="dialog-body column-options" id="column-options"></div>
+      <footer class="dialog-footer"><button type="button" class="button" id="reset-columns">恢复默认</button><button type="submit" class="button primary">应用</button></footer>
+    </form>
+  </dialog>
+  <dialog id="edit-dialog">
+    <form id="edit-form">
+      <header class="dialog-header"><div><h2>人工核查</h2><p id="edit-heading"></p></div><button type="button" class="icon-button" data-close="edit-dialog" aria-label="关闭"><span data-icon="x"></span></button></header>
+      <div class="dialog-body">
+        <div class="original"><small id="edit-original-label">模型抽取</small><strong id="edit-original"></strong></div>
+        <label>核查结论<select id="edit-status"><option value="accepted">确认 / 修正并入集</option><option value="excluded">排除该字段</option><option value="pending">恢复待核查</option></select></label>
+        <div class="value-inputs" id="value-inputs"><label>人工值<input id="edit-value" maxlength="500"></label><label>单位<input id="edit-unit" maxlength="100"></label></div>
+        <label>备注<textarea id="edit-note" rows="3" placeholder="补充修正原因或证据说明" maxlength="1000"></textarea></label>
+        <button class="button" type="button" id="draw-evidence"><span data-icon="target"></span>在当前 PDF 页框选证据</button>
+        <p class="form-help" id="edit-evidence"></p>
+        <label>证据摘录<input id="edit-quote" maxlength="2000" placeholder="填写证据区域中的原文"></label>
+      </div>
+      <footer class="dialog-footer"><button type="button" class="button" data-close="edit-dialog">取消</button><button type="submit" class="button primary">保存核查</button></footer>
+    </form>
+  </dialog>
+  <dialog id="import-dialog">
+    <form id="import-form">
+      <header class="dialog-header"><h2>导入文献与抽取结果</h2><button type="button" class="icon-button" data-close="import-dialog" aria-label="关闭"><span data-icon="x"></span></button></header>
+      <div class="dialog-body">
+        <label>文献 PDF<input type="file" id="import-pdf" accept=".pdf,application/pdf" multiple required></label>
+        <label>抽取结果 JSON<input type="file" id="import-json" accept=".json,application/json" multiple required></label>
+        <p class="form-help">可批量选择。每个 JSON 通过 filename 或与 PDF 相同的文件名配对。</p>
+        <p class="form-help"><a href="./data/demo.json?v=2" download>下载 JSON 示例</a></p>
+        <p id="import-error" class="error" role="alert"></p>
+      </div>
+      <footer class="dialog-footer"><button type="button" class="button" data-close="import-dialog">取消</button><button class="button primary" id="import-submit" type="submit">导入资料</button></footer>
+    </form>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

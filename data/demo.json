@@ -1,0 +1,2244 @@
+{
+  "id": "demo-electrolyte-el01",
+  "label": "电解液配方对照",
+  "title": "Solvation structure and interfacial stability of fluorinated electrolytes for lithium batteries",
+  "filename": "electrolyte-demo.pdf",
+  "demo": true,
+  "formulations": [
+    {
+      "id": "EL-01",
+      "name": "EL-01 · 氟化电解液",
+      "groups": [
+        {
+          "name": "电解液组成",
+          "fields": [
+            {
+              "id": "salt",
+              "name": "锂盐",
+              "value": "LiPF₆",
+              "unit": "",
+              "evidence": {
+                "page": 2,
+                "bbox": [
+                  0.087692,
+                  0.373418,
+                  0.066154,
+                  0.027848
+                ],
+                "quote": "LiPF6"
+              }
+            },
+            {
+              "id": "concentration",
+              "name": "锂盐浓度",
+              "value": "1.0",
+              "unit": "mol/L",
+              "evidence": {
+                "page": 2,
+                "bbox": [
+                  0.675385,
+                  0.373418,
+                  0.123077,
+                  0.027848
+                ],
+                "quote": "1.0 mol L-1"
+              }
+            },
+            {
+              "id": "ec",
+              "name": "溶剂 · EC",
+              "value": "30",
+              "unit": "vol%",
+              "evidence": {
+                "page": 2,
+                "bbox": [
+                  0.675385,
+                  0.411392,
+                  0.090769,
+                  0.027848
+                ],
+                "quote": "30 vol%"
+              }
+            },
+            {
+              "id": "emc",
+              "name": "溶剂 · EMC",
+              "value": "60",
+              "unit": "vol%",
+              "evidence": {
+                "page": 2,
+                "bbox": [
+                  0.675385,
+                  0.449367,
+                  0.090769,
+                  0.027848
+                ],
+                "quote": "60 vol%"
+              }
+            },
+            {
+              "id": "fec",
+              "name": "添加剂 · FEC",
+              "value": "10",
+              "unit": "vol%",
+              "evidence": {
+                "page": 2,
+                "bbox": [
+                  0.675385,
+                  0.487342,
+                  0.090769,
+                  0.027848
+                ],
+                "quote": "10 vol%"
+              }
+            }
+          ]
+        },
+        {
+          "name": "测试条件",
+          "fields": [
+            {
+              "id": "temp",
+              "name": "测试温度",
+              "value": "25",
+              "unit": "°C",
+              "evidence": {
+                "page": 2,
+                "bbox": [
+                  0.073846,
+                  0.735443,
+                  0.632308,
+                  0.026582
+                ],
+                "quote": "Galvanostatic cycling was carried out at 25 °C in a temperature-controlled chamber."
+              }
+            },
+            {
+              "id": "voltage",
+              "name": "电压窗口",
+              "value": "2.8–4.3",
+              "unit": "V",
+              "evidence": {
+                "page": 2,
+                "bbox": [
+                  0.073846,
+                  0.759494,
+                  0.421538,
+                  0.025316
+                ],
+                "quote": "Cells were cycled over a voltage range of 2.8-4.3 V."
+              }
+            }
+          ]
+        },
+        {
+          "name": "性能指标",
+          "fields": [
+            {
+              "id": "retention",
+              "name": "100 圈容量保持率",
+              "value": "91.5",
+              "unit": "%",
+              "evidence": {
+                "page": 3,
+                "bbox": [
+                  0.073846,
+                  0.211392,
+                  0.609231,
+                  0.027848
+                ],
+                "quote": "The fluorinated electrolyte retained 91.5% of its initial capacity after 100 cycles."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EL-02",
+      "name": "EL-02 · 碳酸酯对照组",
+      "groups": [
+        {
+          "name": "电解液组成",
+          "fields": [
+            {
+              "id": "salt",
+              "name": "锂盐",
+              "value": "LiPF₆",
+              "unit": "",
+              "evidence": {
+                "page": 4,
+                "bbox": [
+                  0.087692,
+                  0.373418,
+                  0.066154,
+                  0.027848
+                ],
+                "quote": "LiPF6"
+              }
+            },
+            {
+              "id": "concentration",
+              "name": "锂盐浓度",
+              "value": "1.2",
+              "unit": "mol/L",
+              "evidence": {
+                "page": 4,
+                "bbox": [
+                  0.675385,
+                  0.373418,
+                  0.123077,
+                  0.027848
+                ],
+                "quote": "1.2 mol L-1"
+              }
+            },
+            {
+              "id": "ec",
+              "name": "溶剂 · EC",
+              "value": "40",
+              "unit": "vol%",
+              "evidence": {
+                "page": 4,
+                "bbox": [
+                  0.675385,
+                  0.411392,
+                  0.090769,
+                  0.027848
+                ],
+                "quote": "40 vol%"
+              }
+            },
+            {
+              "id": "emc",
+              "name": "溶剂 · EMC",
+              "value": "60",
+              "unit": "vol%",
+              "evidence": {
+                "page": 4,
+                "bbox": [
+                  0.675385,
+                  0.449367,
+                  0.090769,
+                  0.027848
+                ],
+                "quote": "60 vol%"
+              }
+            },
+            {
+              "id": "fec",
+              "name": "添加剂 · FEC",
+              "value": "0",
+              "unit": "vol%",
+              "evidence": {
+                "page": 4,
+                "bbox": [
+                  0.675385,
+                  0.487342,
+                  0.090769,
+                  0.027848
+                ],
+                "quote": "0 vol%"
+              }
+            }
+          ]
+        },
+        {
+          "name": "测试条件",
+          "fields": [
+            {
+              "id": "temp",
+              "name": "测试温度",
+              "value": "25",
+              "unit": "°C",
+              "evidence": {
+                "page": 4,
+                "bbox": [
+                  0.073846,
+                  0.608861,
+                  0.313846,
+                  0.026582
+                ],
+                "quote": "Cycling tests were carried out at 25 °C."
+              }
+            },
+            {
+              "id": "voltage",
+              "name": "电压窗口",
+              "value": "2.8–4.3",
+              "unit": "V",
+              "evidence": {
+                "page": 4,
+                "bbox": [
+                  0.073846,
+                  0.640506,
+                  0.296923,
+                  0.026582
+                ],
+                "quote": "The cell voltage window was 2.8-4.3 V."
+              }
+            }
+          ]
+        },
+        {
+          "name": "性能指标",
+          "fields": [
+            {
+              "id": "retention",
+              "name": "100 圈容量保持率",
+              "value": "85.2",
+              "unit": "%",
+              "evidence": {
+                "page": 4,
+                "bbox": [
+                  0.073846,
+                  0.740506,
+                  0.569231,
+                  0.026582
+                ],
+                "quote": "The electrolyte retained 85.2% of its initial capacity after 100 cycles."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EL-03",
+      "name": "EL-03 · 高 FEC 电解液",
+      "groups": [
+        {
+          "name": "电解液组成",
+          "fields": [
+            {
+              "id": "salt",
+              "name": "锂盐",
+              "value": "LiPF₆",
+              "unit": "",
+              "evidence": {
+                "page": 5,
+                "bbox": [
+                  0.087692,
+                  0.373418,
+                  0.066154,
+                  0.027848
+                ],
+                "quote": "LiPF6"
+              }
+            },
+            {
+              "id": "concentration",
+              "name": "锂盐浓度",
+              "value": "1.0",
+              "unit": "mol/L",
+              "evidence": {
+                "page": 5,
+                "bbox": [
+                  0.675385,
+                  0.373418,
+                  0.123077,
+                  0.027848
+                ],
+                "quote": "1.0 mol L-1"
+              }
+            },
+            {
+              "id": "ec",
+              "name": "溶剂 · EC",
+              "value": "25",
+              "unit": "vol%",
+              "evidence": {
+                "page": 5,
+                "bbox": [
+                  0.675385,
+                  0.411392,
+                  0.090769,
+                  0.027848
+                ],
+                "quote": "25 vol%"
+              }
+            },
+            {
+              "id": "emc",
+              "name": "溶剂 · EMC",
+              "value": "55",
+              "unit": "vol%",
+              "evidence": {
+                "page": 5,
+                "bbox": [
+                  0.675385,
+                  0.449367,
+                  0.090769,
+                  0.027848
+                ],
+                "quote": "55 vol%"
+              }
+            },
+            {
+              "id": "fec",
+              "name": "添加剂 · FEC",
+              "value": "20",
+              "unit": "vol%",
+              "evidence": {
+                "page": 5,
+                "bbox": [
+                  0.675385,
+                  0.487342,
+                  0.090769,
+                  0.027848
+                ],
+                "quote": "20 vol%"
+              }
+            }
+          ]
+        },
+        {
+          "name": "测试条件",
+          "fields": [
+            {
+              "id": "temp",
+              "name": "测试温度",
+              "value": "30",
+              "unit": "°C",
+              "evidence": {
+                "page": 5,
+                "bbox": [
+                  0.073846,
+                  0.608861,
+                  0.313846,
+                  0.026582
+                ],
+                "quote": "Cycling tests were carried out at 30 °C."
+              }
+            },
+            {
+              "id": "voltage",
+              "name": "电压窗口",
+              "value": "2.8–4.4",
+              "unit": "V",
+              "evidence": {
+                "page": 5,
+                "bbox": [
+                  0.073846,
+                  0.640506,
+                  0.296923,
+                  0.026582
+                ],
+                "quote": "The cell voltage window was 2.8-4.4 V."
+              }
+            }
+          ]
+        },
+        {
+          "name": "性能指标",
+          "fields": [
+            {
+              "id": "retention",
+              "name": "100 圈容量保持率",
+              "value": "93.1",
+              "unit": "%",
+              "evidence": {
+                "page": 5,
+                "bbox": [
+                  0.073846,
+                  0.740506,
+                  0.569231,
+                  0.026582
+                ],
+                "quote": "The electrolyte retained 93.1% of its initial capacity after 100 cycles."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EL-04",
+      "name": "EL-04 · 0.8 M · FEC 5%",
+      "groups": [
+        {
+          "name": "电解液组成",
+          "fields": [
+            {
+              "id": "salt",
+              "name": "锂盐",
+              "value": "LiPF₆",
+              "unit": "",
+              "evidence": {
+                "page": 6,
+                "bbox": [
+                  0.087692,
+                  0.373418,
+                  0.066154,
+                  0.027848
+                ],
+                "quote": "LiPF6"
+              }
+            },
+            {
+              "id": "concentration",
+              "name": "锂盐浓度",
+              "value": "0.8",
+              "unit": "mol/L",
+              "evidence": {
+                "page": 6,
+                "bbox": [
+                  0.675385,
+                  0.373418,
+                  0.123077,
+                  0.027848
+                ],
+                "quote": "0.8 mol L-1"
+              }
+            },
+            {
+              "id": "ec",
+              "name": "溶剂 · EC",
+              "value": "20",
+              "unit": "vol%",
+              "evidence": {
+                "page": 6,
+                "bbox": [
+                  0.675385,
+                  0.411392,
+                  0.090769,
+                  0.027848
+                ],
+                "quote": "20 vol%"
+              }
+            },
+            {
+              "id": "emc",
+              "name": "溶剂 · EMC",
+              "value": "75",
+              "unit": "vol%",
+              "evidence": {
+                "page": 6,
+                "bbox": [
+                  0.675385,
+                  0.449367,
+                  0.090769,
+                  0.027848
+                ],
+                "quote": "75 vol%"
+              }
+            },
+            {
+              "id": "fec",
+              "name": "添加剂 · FEC",
+              "value": "5",
+              "unit": "vol%",
+              "evidence": {
+                "page": 6,
+                "bbox": [
+                  0.675385,
+                  0.487342,
+                  0.090769,
+                  0.027848
+                ],
+                "quote": "5 vol%"
+              }
+            }
+          ]
+        },
+        {
+          "name": "测试条件",
+          "fields": [
+            {
+              "id": "temp",
+              "name": "测试温度",
+              "value": "25",
+              "unit": "°C",
+              "evidence": {
+                "page": 6,
+                "bbox": [
+                  0.073846,
+                  0.608861,
+                  0.313846,
+                  0.026582
+                ],
+                "quote": "Cycling tests were carried out at 25 °C."
+              }
+            },
+            {
+              "id": "voltage",
+              "name": "电压窗口",
+              "value": "2.7–4.2",
+              "unit": "V",
+              "evidence": {
+                "page": 6,
+                "bbox": [
+                  0.073846,
+                  0.640506,
+                  0.296923,
+                  0.026582
+                ],
+                "quote": "The cell voltage window was 2.7-4.2 V."
+              }
+            }
+          ]
+        },
+        {
+          "name": "性能指标",
+          "fields": [
+            {
+              "id": "retention",
+              "name": "100 圈容量保持率",
+              "value": "86.7",
+              "unit": "%",
+              "evidence": {
+                "page": 6,
+                "bbox": [
+                  0.073846,
+                  0.740506,
+                  0.569231,
+                  0.026582
+                ],
+                "quote": "The electrolyte retained 86.7% of its initial capacity after 100 cycles."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EL-05",
+      "name": "EL-05 · 0.8 M · FEC 10%",
+      "groups": [
+        {
+          "name": "电解液组成",
+          "fields": [
+            {
+              "id": "salt",
+              "name": "锂盐",
+              "value": "LiPF₆",
+              "unit": "",
+              "evidence": {
+                "page": 7,
+                "bbox": [
+                  0.087692,
+                  0.373418,
+                  0.066154,
+                  0.027848
+                ],
+                "quote": "LiPF6"
+              }
+            },
+            {
+              "id": "concentration",
+              "name": "锂盐浓度",
+              "value": "0.8",
+              "unit": "mol/L",
+              "evidence": {
+                "page": 7,
+                "bbox": [
+                  0.675385,
+                  0.373418,
+                  0.123077,
+                  0.027848
+                ],
+                "quote": "0.8 mol L-1"
+              }
+            },
+            {
+              "id": "ec",
+              "name": "溶剂 · EC",
+              "value": "25",
+              "unit": "vol%",
+              "evidence": {
+                "page": 7,
+                "bbox": [
+                  0.675385,
+                  0.411392,
+                  0.090769,
+                  0.027848
+                ],
+                "quote": "25 vol%"
+              }
+            },
+            {
+              "id": "emc",
+              "name": "溶剂 · EMC",
+              "value": "65",
+              "unit": "vol%",
+              "evidence": {
+                "page": 7,
+                "bbox": [
+                  0.675385,
+                  0.449367,
+                  0.090769,
+                  0.027848
+                ],
+                "quote": "65 vol%"
+              }
+            },
+            {
+              "id": "fec",
+              "name": "添加剂 · FEC",
+              "value": "10",
+              "unit": "vol%",
+              "evidence": {
+                "page": 7,
+                "bbox": [
+                  0.675385,
+                  0.487342,
+                  0.090769,
+                  0.027848
+                ],
+                "quote": "10 vol%"
+              }
+            }
+          ]
+        },
+        {
+          "name": "测试条件",
+          "fields": [
+            {
+              "id": "temp",
+              "name": "测试温度",
+              "value": "30",
+              "unit": "°C",
+              "evidence": {
+                "page": 7,
+                "bbox": [
+                  0.073846,
+                  0.608861,
+                  0.313846,
+                  0.026582
+                ],
+                "quote": "Cycling tests were carried out at 30 °C."
+              }
+            },
+            {
+              "id": "voltage",
+              "name": "电压窗口",
+              "value": "2.7–4.2",
+              "unit": "V",
+              "evidence": {
+                "page": 7,
+                "bbox": [
+                  0.073846,
+                  0.640506,
+                  0.296923,
+                  0.026582
+                ],
+                "quote": "The cell voltage window was 2.7-4.2 V."
+              }
+            }
+          ]
+        },
+        {
+          "name": "性能指标",
+          "fields": [
+            {
+              "id": "retention",
+              "name": "100 圈容量保持率",
+              "value": "88.4",
+              "unit": "%",
+              "evidence": {
+                "page": 7,
+                "bbox": [
+                  0.073846,
+                  0.740506,
+                  0.569231,
+                  0.026582
+                ],
+                "quote": "The electrolyte retained 88.4% of its initial capacity after 100 cycles."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EL-06",
+      "name": "EL-06 · 0.8 M · FEC 15%",
+      "groups": [
+        {
+          "name": "电解液组成",
+          "fields": [
+            {
+              "id": "salt",
+              "name": "锂盐",
+              "value": "LiPF₆",
+              "unit": "",
+              "evidence": {
+                "page": 8,
+                "bbox": [
+                  0.087692,
+                  0.373418,
+                  0.066154,
+                  0.027848
+                ],
+                "quote": "LiPF6"
+              }
+            },
+            {
+              "id": "concentration",
+              "name": "锂盐浓度",
+              "value": "0.8",
+              "unit": "mol/L",
+              "evidence": {
+                "page": 8,
+                "bbox": [
+                  0.675385,
+                  0.373418,
+                  0.123077,
+                  0.027848
+                ],
+                "quote": "0.8 mol L-1"
+              }
+            },
+            {
+              "id": "ec",
+              "name": "溶剂 · EC",
+              "value": "30",
+              "unit": "vol%",
+              "evidence": {
+                "page": 8,
+                "bbox": [
+                  0.675385,
+                  0.411392,
+                  0.090769,
+                  0.027848
+                ],
+                "quote": "30 vol%"
+              }
+            },
+            {
+              "id": "emc",
+              "name": "溶剂 · EMC",
+              "value": "55",
+              "unit": "vol%",
+              "evidence": {
+                "page": 8,
+                "bbox": [
+                  0.675385,
+                  0.449367,
+                  0.090769,
+                  0.027848
+                ],
+                "quote": "55 vol%"
+              }
+            },
+            {
+              "id": "fec",
+              "name": "添加剂 · FEC",
+              "value": "15",
+              "unit": "vol%",
+              "evidence": {
+                "page": 8,
+                "bbox": [
+                  0.675385,
+                  0.487342,
+                  0.090769,
+                  0.027848
+                ],
+                "quote": "15 vol%"
+              }
+            }
+          ]
+        },
+        {
+          "name": "测试条件",
+          "fields": [
+            {
+              "id": "temp",
+              "name": "测试温度",
+              "value": "35",
+              "unit": "°C",
+              "evidence": {
+                "page": 8,
+                "bbox": [
+                  0.073846,
+                  0.608861,
+                  0.313846,
+                  0.026582
+                ],
+                "quote": "Cycling tests were carried out at 35 °C."
+              }
+            },
+            {
+              "id": "voltage",
+              "name": "电压窗口",
+              "value": "2.7–4.2",
+              "unit": "V",
+              "evidence": {
+                "page": 8,
+                "bbox": [
+                  0.073846,
+                  0.640506,
+                  0.296923,
+                  0.026582
+                ],
+                "quote": "The cell voltage window was 2.7-4.2 V."
+              }
+            }
+          ]
+        },
+        {
+          "name": "性能指标",
+          "fields": [
+            {
+              "id": "retention",
+              "name": "100 圈容量保持率",
+              "value": "89.3",
+              "unit": "%",
+              "evidence": {
+                "page": 8,
+                "bbox": [
+                  0.073846,
+                  0.740506,
+                  0.569231,
+                  0.026582
+                ],
+                "quote": "The electrolyte retained 89.3% of its initial capacity after 100 cycles."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EL-07",
+      "name": "EL-07 · 1.0 M · FEC 20%",
+      "groups": [
+        {
+          "name": "电解液组成",
+          "fields": [
+            {
+              "id": "salt",
+              "name": "锂盐",
+              "value": "LiPF₆",
+              "unit": "",
+              "evidence": {
+                "page": 9,
+                "bbox": [
+                  0.087692,
+                  0.373418,
+                  0.066154,
+                  0.027848
+                ],
+                "quote": "LiPF6"
+              }
+            },
+            {
+              "id": "concentration",
+              "name": "锂盐浓度",
+              "value": "1.0",
+              "unit": "mol/L",
+              "evidence": {
+                "page": 9,
+                "bbox": [
+                  0.675385,
+                  0.373418,
+                  0.123077,
+                  0.027848
+                ],
+                "quote": "1.0 mol L-1"
+              }
+            },
+            {
+              "id": "ec",
+              "name": "溶剂 · EC",
+              "value": "35",
+              "unit": "vol%",
+              "evidence": {
+                "page": 9,
+                "bbox": [
+                  0.675385,
+                  0.411392,
+                  0.090769,
+                  0.027848
+                ],
+                "quote": "35 vol%"
+              }
+            },
+            {
+              "id": "emc",
+              "name": "溶剂 · EMC",
+              "value": "45",
+              "unit": "vol%",
+              "evidence": {
+                "page": 9,
+                "bbox": [
+                  0.675385,
+                  0.449367,
+                  0.090769,
+                  0.027848
+                ],
+                "quote": "45 vol%"
+              }
+            },
+            {
+              "id": "fec",
+              "name": "添加剂 · FEC",
+              "value": "20",
+              "unit": "vol%",
+              "evidence": {
+                "page": 9,
+                "bbox": [
+                  0.675385,
+                  0.487342,
+                  0.090769,
+                  0.027848
+                ],
+                "quote": "20 vol%"
+              }
+            }
+          ]
+        },
+        {
+          "name": "测试条件",
+          "fields": [
+            {
+              "id": "temp",
+              "name": "测试温度",
+              "value": "25",
+              "unit": "°C",
+              "evidence": {
+                "page": 9,
+                "bbox": [
+                  0.073846,
+                  0.608861,
+                  0.313846,
+                  0.026582
+                ],
+                "quote": "Cycling tests were carried out at 25 °C."
+              }
+            },
+            {
+              "id": "voltage",
+              "name": "电压窗口",
+              "value": "2.7–4.2",
+              "unit": "V",
+              "evidence": {
+                "page": 9,
+                "bbox": [
+                  0.073846,
+                  0.640506,
+                  0.296923,
+                  0.026582
+                ],
+                "quote": "The cell voltage window was 2.7-4.2 V."
+              }
+            }
+          ]
+        },
+        {
+          "name": "性能指标",
+          "fields": [
+            {
+              "id": "retention",
+              "name": "100 圈容量保持率",
+              "value": "90.2",
+              "unit": "%",
+              "evidence": {
+                "page": 9,
+                "bbox": [
+                  0.073846,
+                  0.740506,
+                  0.569231,
+                  0.026582
+                ],
+                "quote": "The electrolyte retained 90.2% of its initial capacity after 100 cycles."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EL-08",
+      "name": "EL-08 · 1.0 M · FEC 5%",
+      "groups": [
+        {
+          "name": "电解液组成",
+          "fields": [
+            {
+              "id": "salt",
+              "name": "锂盐",
+              "value": "LiPF₆",
+              "unit": "",
+              "evidence": {
+                "page": 10,
+                "bbox": [
+                  0.087692,
+                  0.373418,
+                  0.066154,
+                  0.027848
+                ],
+                "quote": "LiPF6"
+              }
+            },
+            {
+              "id": "concentration",
+              "name": "锂盐浓度",
+              "value": "1.0",
+              "unit": "mol/L",
+              "evidence": {
+                "page": 10,
+                "bbox": [
+                  0.675385,
+                  0.373418,
+                  0.123077,
+                  0.027848
+                ],
+                "quote": "1.0 mol L-1"
+              }
+            },
+            {
+              "id": "ec",
+              "name": "溶剂 · EC",
+              "value": "40",
+              "unit": "vol%",
+              "evidence": {
+                "page": 10,
+                "bbox": [
+                  0.675385,
+                  0.411392,
+                  0.090769,
+                  0.027848
+                ],
+                "quote": "40 vol%"
+              }
+            },
+            {
+              "id": "emc",
+              "name": "溶剂 · EMC",
+              "value": "55",
+              "unit": "vol%",
+              "evidence": {
+                "page": 10,
+                "bbox": [
+                  0.675385,
+                  0.449367,
+                  0.090769,
+                  0.027848
+                ],
+                "quote": "55 vol%"
+              }
+            },
+            {
+              "id": "fec",
+              "name": "添加剂 · FEC",
+              "value": "5",
+              "unit": "vol%",
+              "evidence": {
+                "page": 10,
+                "bbox": [
+                  0.675385,
+                  0.487342,
+                  0.090769,
+                  0.027848
+                ],
+                "quote": "5 vol%"
+              }
+            }
+          ]
+        },
+        {
+          "name": "测试条件",
+          "fields": [
+            {
+              "id": "temp",
+              "name": "测试温度",
+              "value": "30",
+              "unit": "°C",
+              "evidence": {
+                "page": 10,
+                "bbox": [
+                  0.073846,
+                  0.608861,
+                  0.313846,
+                  0.026582
+                ],
+                "quote": "Cycling tests were carried out at 30 °C."
+              }
+            },
+            {
+              "id": "voltage",
+              "name": "电压窗口",
+              "value": "2.8–4.3",
+              "unit": "V",
+              "evidence": {
+                "page": 10,
+                "bbox": [
+                  0.073846,
+                  0.640506,
+                  0.296923,
+                  0.026582
+                ],
+                "quote": "The cell voltage window was 2.8-4.3 V."
+              }
+            }
+          ]
+        },
+        {
+          "name": "性能指标",
+          "fields": [
+            {
+              "id": "retention",
+              "name": "100 圈容量保持率",
+              "value": "92.6",
+              "unit": "%",
+              "evidence": {
+                "page": 10,
+                "bbox": [
+                  0.073846,
+                  0.740506,
+                  0.569231,
+                  0.026582
+                ],
+                "quote": "The electrolyte retained 92.6% of its initial capacity after 100 cycles."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EL-09",
+      "name": "EL-09 · 1.0 M · FEC 10%",
+      "groups": [
+        {
+          "name": "电解液组成",
+          "fields": [
+            {
+              "id": "salt",
+              "name": "锂盐",
+              "value": "LiPF₆",
+              "unit": "",
+              "evidence": {
+                "page": 11,
+                "bbox": [
+                  0.087692,
+                  0.373418,
+                  0.066154,
+                  0.027848
+                ],
+                "quote": "LiPF6"
+              }
+            },
+            {
+              "id": "concentration",
+              "name": "锂盐浓度",
+              "value": "1.0",
+              "unit": "mol/L",
+              "evidence": {
+                "page": 11,
+                "bbox": [
+                  0.675385,
+                  0.373418,
+                  0.123077,
+                  0.027848
+                ],
+                "quote": "1.0 mol L-1"
+              }
+            },
+            {
+              "id": "ec",
+              "name": "溶剂 · EC",
+              "value": "20",
+              "unit": "vol%",
+              "evidence": {
+                "page": 11,
+                "bbox": [
+                  0.675385,
+                  0.411392,
+                  0.090769,
+                  0.027848
+                ],
+                "quote": "20 vol%"
+              }
+            },
+            {
+              "id": "emc",
+              "name": "溶剂 · EMC",
+              "value": "70",
+              "unit": "vol%",
+              "evidence": {
+                "page": 11,
+                "bbox": [
+                  0.675385,
+                  0.449367,
+                  0.090769,
+                  0.027848
+                ],
+                "quote": "70 vol%"
+              }
+            },
+            {
+              "id": "fec",
+              "name": "添加剂 · FEC",
+              "value": "10",
+              "unit": "vol%",
+              "evidence": {
+                "page": 11,
+                "bbox": [
+                  0.675385,
+                  0.487342,
+                  0.090769,
+                  0.027848
+                ],
+                "quote": "10 vol%"
+              }
+            }
+          ]
+        },
+        {
+          "name": "测试条件",
+          "fields": [
+            {
+              "id": "temp",
+              "name": "测试温度",
+              "value": "35",
+              "unit": "°C",
+              "evidence": {
+                "page": 11,
+                "bbox": [
+                  0.073846,
+                  0.608861,
+                  0.313846,
+                  0.026582
+                ],
+                "quote": "Cycling tests were carried out at 35 °C."
+              }
+            },
+            {
+              "id": "voltage",
+              "name": "电压窗口",
+              "value": "2.8–4.3",
+              "unit": "V",
+              "evidence": {
+                "page": 11,
+                "bbox": [
+                  0.073846,
+                  0.640506,
+                  0.296923,
+                  0.026582
+                ],
+                "quote": "The cell voltage window was 2.8-4.3 V."
+              }
+            }
+          ]
+        },
+        {
+          "name": "性能指标",
+          "fields": [
+            {
+              "id": "retention",
+              "name": "100 圈容量保持率",
+              "value": "94.5",
+              "unit": "%",
+              "evidence": {
+                "page": 11,
+                "bbox": [
+                  0.073846,
+                  0.740506,
+                  0.569231,
+                  0.026582
+                ],
+                "quote": "The electrolyte retained 94.5% of its initial capacity after 100 cycles."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EL-10",
+      "name": "EL-10 · 1.2 M · FEC 15%",
+      "groups": [
+        {
+          "name": "电解液组成",
+          "fields": [
+            {
+              "id": "salt",
+              "name": "锂盐",
+              "value": "LiPF₆",
+              "unit": "",
+              "evidence": {
+                "page": 12,
+                "bbox": [
+                  0.087692,
+                  0.373418,
+                  0.066154,
+                  0.027848
+                ],
+                "quote": "LiPF6"
+              }
+            },
+            {
+              "id": "concentration",
+              "name": "锂盐浓度",
+              "value": "1.2",
+              "unit": "mol/L",
+              "evidence": {
+                "page": 12,
+                "bbox": [
+                  0.675385,
+                  0.373418,
+                  0.123077,
+                  0.027848
+                ],
+                "quote": "1.2 mol L-1"
+              }
+            },
+            {
+              "id": "ec",
+              "name": "溶剂 · EC",
+              "value": "25",
+              "unit": "vol%",
+              "evidence": {
+                "page": 12,
+                "bbox": [
+                  0.675385,
+                  0.411392,
+                  0.090769,
+                  0.027848
+                ],
+                "quote": "25 vol%"
+              }
+            },
+            {
+              "id": "emc",
+              "name": "溶剂 · EMC",
+              "value": "60",
+              "unit": "vol%",
+              "evidence": {
+                "page": 12,
+                "bbox": [
+                  0.675385,
+                  0.449367,
+                  0.090769,
+                  0.027848
+                ],
+                "quote": "60 vol%"
+              }
+            },
+            {
+              "id": "fec",
+              "name": "添加剂 · FEC",
+              "value": "15",
+              "unit": "vol%",
+              "evidence": {
+                "page": 12,
+                "bbox": [
+                  0.675385,
+                  0.487342,
+                  0.090769,
+                  0.027848
+                ],
+                "quote": "15 vol%"
+              }
+            }
+          ]
+        },
+        {
+          "name": "测试条件",
+          "fields": [
+            {
+              "id": "temp",
+              "name": "测试温度",
+              "value": "25",
+              "unit": "°C",
+              "evidence": {
+                "page": 12,
+                "bbox": [
+                  0.073846,
+                  0.608861,
+                  0.313846,
+                  0.026582
+                ],
+                "quote": "Cycling tests were carried out at 25 °C."
+              }
+            },
+            {
+              "id": "voltage",
+              "name": "电压窗口",
+              "value": "2.8–4.3",
+              "unit": "V",
+              "evidence": {
+                "page": 12,
+                "bbox": [
+                  0.073846,
+                  0.640506,
+                  0.296923,
+                  0.026582
+                ],
+                "quote": "The cell voltage window was 2.8-4.3 V."
+              }
+            }
+          ]
+        },
+        {
+          "name": "性能指标",
+          "fields": [
+            {
+              "id": "retention",
+              "name": "100 圈容量保持率",
+              "value": "87.8",
+              "unit": "%",
+              "evidence": {
+                "page": 12,
+                "bbox": [
+                  0.073846,
+                  0.740506,
+                  0.569231,
+                  0.026582
+                ],
+                "quote": "The electrolyte retained 87.8% of its initial capacity after 100 cycles."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EL-11",
+      "name": "EL-11 · 1.2 M · FEC 20%",
+      "groups": [
+        {
+          "name": "电解液组成",
+          "fields": [
+            {
+              "id": "salt",
+              "name": "锂盐",
+              "value": "LiPF₆",
+              "unit": "",
+              "evidence": {
+                "page": 13,
+                "bbox": [
+                  0.087692,
+                  0.373418,
+                  0.066154,
+                  0.027848
+                ],
+                "quote": "LiPF6"
+              }
+            },
+            {
+              "id": "concentration",
+              "name": "锂盐浓度",
+              "value": "1.2",
+              "unit": "mol/L",
+              "evidence": {
+                "page": 13,
+                "bbox": [
+                  0.675385,
+                  0.373418,
+                  0.123077,
+                  0.027848
+                ],
+                "quote": "1.2 mol L-1"
+              }
+            },
+            {
+              "id": "ec",
+              "name": "溶剂 · EC",
+              "value": "30",
+              "unit": "vol%",
+              "evidence": {
+                "page": 13,
+                "bbox": [
+                  0.675385,
+                  0.411392,
+                  0.090769,
+                  0.027848
+                ],
+                "quote": "30 vol%"
+              }
+            },
+            {
+              "id": "emc",
+              "name": "溶剂 · EMC",
+              "value": "50",
+              "unit": "vol%",
+              "evidence": {
+                "page": 13,
+                "bbox": [
+                  0.675385,
+                  0.449367,
+                  0.090769,
+                  0.027848
+                ],
+                "quote": "50 vol%"
+              }
+            },
+            {
+              "id": "fec",
+              "name": "添加剂 · FEC",
+              "value": "20",
+              "unit": "vol%",
+              "evidence": {
+                "page": 13,
+                "bbox": [
+                  0.675385,
+                  0.487342,
+                  0.090769,
+                  0.027848
+                ],
+                "quote": "20 vol%"
+              }
+            }
+          ]
+        },
+        {
+          "name": "测试条件",
+          "fields": [
+            {
+              "id": "temp",
+              "name": "测试温度",
+              "value": "30",
+              "unit": "°C",
+              "evidence": {
+                "page": 13,
+                "bbox": [
+                  0.073846,
+                  0.608861,
+                  0.313846,
+                  0.026582
+                ],
+                "quote": "Cycling tests were carried out at 30 °C."
+              }
+            },
+            {
+              "id": "voltage",
+              "name": "电压窗口",
+              "value": "2.8–4.3",
+              "unit": "V",
+              "evidence": {
+                "page": 13,
+                "bbox": [
+                  0.073846,
+                  0.640506,
+                  0.296923,
+                  0.026582
+                ],
+                "quote": "The cell voltage window was 2.8-4.3 V."
+              }
+            }
+          ]
+        },
+        {
+          "name": "性能指标",
+          "fields": [
+            {
+              "id": "retention",
+              "name": "100 圈容量保持率",
+              "value": "91.7",
+              "unit": "%",
+              "evidence": {
+                "page": 13,
+                "bbox": [
+                  0.073846,
+                  0.740506,
+                  0.569231,
+                  0.026582
+                ],
+                "quote": "The electrolyte retained 91.7% of its initial capacity after 100 cycles."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EL-12",
+      "name": "EL-12 · 1.2 M · FEC 5%",
+      "groups": [
+        {
+          "name": "电解液组成",
+          "fields": [
+            {
+              "id": "salt",
+              "name": "锂盐",
+              "value": "LiPF₆",
+              "unit": "",
+              "evidence": {
+                "page": 14,
+                "bbox": [
+                  0.087692,
+                  0.373418,
+                  0.066154,
+                  0.027848
+                ],
+                "quote": "LiPF6"
+              }
+            },
+            {
+              "id": "concentration",
+              "name": "锂盐浓度",
+              "value": "1.2",
+              "unit": "mol/L",
+              "evidence": {
+                "page": 14,
+                "bbox": [
+                  0.675385,
+                  0.373418,
+                  0.123077,
+                  0.027848
+                ],
+                "quote": "1.2 mol L-1"
+              }
+            },
+            {
+              "id": "ec",
+              "name": "溶剂 · EC",
+              "value": "35",
+              "unit": "vol%",
+              "evidence": {
+                "page": 14,
+                "bbox": [
+                  0.675385,
+                  0.411392,
+                  0.090769,
+                  0.027848
+                ],
+                "quote": "35 vol%"
+              }
+            },
+            {
+              "id": "emc",
+              "name": "溶剂 · EMC",
+              "value": "60",
+              "unit": "vol%",
+              "evidence": {
+                "page": 14,
+                "bbox": [
+                  0.675385,
+                  0.449367,
+                  0.090769,
+                  0.027848
+                ],
+                "quote": "60 vol%"
+              }
+            },
+            {
+              "id": "fec",
+              "name": "添加剂 · FEC",
+              "value": "5",
+              "unit": "vol%",
+              "evidence": {
+                "page": 14,
+                "bbox": [
+                  0.675385,
+                  0.487342,
+                  0.090769,
+                  0.027848
+                ],
+                "quote": "5 vol%"
+              }
+            }
+          ]
+        },
+        {
+          "name": "测试条件",
+          "fields": [
+            {
+              "id": "temp",
+              "name": "测试温度",
+              "value": "35",
+              "unit": "°C",
+              "evidence": {
+                "page": 14,
+                "bbox": [
+                  0.073846,
+                  0.608861,
+                  0.313846,
+                  0.026582
+                ],
+                "quote": "Cycling tests were carried out at 35 °C."
+              }
+            },
+            {
+              "id": "voltage",
+              "name": "电压窗口",
+              "value": "2.8–4.4",
+              "unit": "V",
+              "evidence": {
+                "page": 14,
+                "bbox": [
+                  0.073846,
+                  0.640506,
+                  0.296923,
+                  0.026582
+                ],
+                "quote": "The cell voltage window was 2.8-4.4 V."
+              }
+            }
+          ]
+        },
+        {
+          "name": "性能指标",
+          "fields": [
+            {
+              "id": "retention",
+              "name": "100 圈容量保持率",
+              "value": "95.2",
+              "unit": "%",
+              "evidence": {
+                "page": 14,
+                "bbox": [
+                  0.073846,
+                  0.740506,
+                  0.569231,
+                  0.026582
+                ],
+                "quote": "The electrolyte retained 95.2% of its initial capacity after 100 cycles."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EL-13",
+      "name": "EL-13 · 1.4 M · FEC 10%",
+      "groups": [
+        {
+          "name": "电解液组成",
+          "fields": [
+            {
+              "id": "salt",
+              "name": "锂盐",
+              "value": "LiPF₆",
+              "unit": "",
+              "evidence": {
+                "page": 15,
+                "bbox": [
+                  0.087692,
+                  0.373418,
+                  0.066154,
+                  0.027848
+                ],
+                "quote": "LiPF6"
+              }
+            },
+            {
+              "id": "concentration",
+              "name": "锂盐浓度",
+              "value": "1.4",
+              "unit": "mol/L",
+              "evidence": {
+                "page": 15,
+                "bbox": [
+                  0.675385,
+                  0.373418,
+                  0.123077,
+                  0.027848
+                ],
+                "quote": "1.4 mol L-1"
+              }
+            },
+            {
+              "id": "ec",
+              "name": "溶剂 · EC",
+              "value": "40",
+              "unit": "vol%",
+              "evidence": {
+                "page": 15,
+                "bbox": [
+                  0.675385,
+                  0.411392,
+                  0.090769,
+                  0.027848
+                ],
+                "quote": "40 vol%"
+              }
+            },
+            {
+              "id": "emc",
+              "name": "溶剂 · EMC",
+              "value": "50",
+              "unit": "vol%",
+              "evidence": {
+                "page": 15,
+                "bbox": [
+                  0.675385,
+                  0.449367,
+                  0.090769,
+                  0.027848
+                ],
+                "quote": "50 vol%"
+              }
+            },
+            {
+              "id": "fec",
+              "name": "添加剂 · FEC",
+              "value": "10",
+              "unit": "vol%",
+              "evidence": {
+                "page": 15,
+                "bbox": [
+                  0.675385,
+                  0.487342,
+                  0.090769,
+                  0.027848
+                ],
+                "quote": "10 vol%"
+              }
+            }
+          ]
+        },
+        {
+          "name": "测试条件",
+          "fields": [
+            {
+              "id": "temp",
+              "name": "测试温度",
+              "value": "25",
+              "unit": "°C",
+              "evidence": {
+                "page": 15,
+                "bbox": [
+                  0.073846,
+                  0.608861,
+                  0.313846,
+                  0.026582
+                ],
+                "quote": "Cycling tests were carried out at 25 °C."
+              }
+            },
+            {
+              "id": "voltage",
+              "name": "电压窗口",
+              "value": "2.8–4.4",
+              "unit": "V",
+              "evidence": {
+                "page": 15,
+                "bbox": [
+                  0.073846,
+                  0.640506,
+                  0.296923,
+                  0.026582
+                ],
+                "quote": "The cell voltage window was 2.8-4.4 V."
+              }
+            }
+          ]
+        },
+        {
+          "name": "性能指标",
+          "fields": [
+            {
+              "id": "retention",
+              "name": "100 圈容量保持率",
+              "value": "90.6",
+              "unit": "%",
+              "evidence": {
+                "page": 15,
+                "bbox": [
+                  0.073846,
+                  0.740506,
+                  0.569231,
+                  0.026582
+                ],
+                "quote": "The electrolyte retained 90.6% of its initial capacity after 100 cycles."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EL-14",
+      "name": "EL-14 · 1.4 M · FEC 15%",
+      "groups": [
+        {
+          "name": "电解液组成",
+          "fields": [
+            {
+              "id": "salt",
+              "name": "锂盐",
+              "value": "LiPF₆",
+              "unit": "",
+              "evidence": {
+                "page": 16,
+                "bbox": [
+                  0.087692,
+                  0.373418,
+                  0.066154,
+                  0.027848
+                ],
+                "quote": "LiPF6"
+              }
+            },
+            {
+              "id": "concentration",
+              "name": "锂盐浓度",
+              "value": "1.4",
+              "unit": "mol/L",
+              "evidence": {
+                "page": 16,
+                "bbox": [
+                  0.675385,
+                  0.373418,
+                  0.123077,
+                  0.027848
+                ],
+                "quote": "1.4 mol L-1"
+              }
+            },
+            {
+              "id": "ec",
+              "name": "溶剂 · EC",
+              "value": "20",
+              "unit": "vol%",
+              "evidence": {
+                "page": 16,
+                "bbox": [
+                  0.675385,
+                  0.411392,
+                  0.090769,
+                  0.027848
+                ],
+                "quote": "20 vol%"
+              }
+            },
+            {
+              "id": "emc",
+              "name": "溶剂 · EMC",
+              "value": "65",
+              "unit": "vol%",
+              "evidence": {
+                "page": 16,
+                "bbox": [
+                  0.675385,
+                  0.449367,
+                  0.090769,
+                  0.027848
+                ],
+                "quote": "65 vol%"
+              }
+            },
+            {
+              "id": "fec",
+              "name": "添加剂 · FEC",
+              "value": "15",
+              "unit": "vol%",
+              "evidence": {
+                "page": 16,
+                "bbox": [
+                  0.675385,
+                  0.487342,
+                  0.090769,
+                  0.027848
+                ],
+                "quote": "15 vol%"
+              }
+            }
+          ]
+        },
+        {
+          "name": "测试条件",
+          "fields": [
+            {
+              "id": "temp",
+              "name": "测试温度",
+              "value": "30",
+              "unit": "°C",
+              "evidence": {
+                "page": 16,
+                "bbox": [
+                  0.073846,
+                  0.608861,
+                  0.313846,
+                  0.026582
+                ],
+                "quote": "Cycling tests were carried out at 30 °C."
+              }
+            },
+            {
+              "id": "voltage",
+              "name": "电压窗口",
+              "value": "2.8–4.4",
+              "unit": "V",
+              "evidence": {
+                "page": 16,
+                "bbox": [
+                  0.073846,
+                  0.640506,
+                  0.296923,
+                  0.026582
+                ],
+                "quote": "The cell voltage window was 2.8-4.4 V."
+              }
+            }
+          ]
+        },
+        {
+          "name": "性能指标",
+          "fields": [
+            {
+              "id": "retention",
+              "name": "100 圈容量保持率",
+              "value": "92.0",
+              "unit": "%",
+              "evidence": {
+                "page": 16,
+                "bbox": [
+                  0.073846,
+                  0.740506,
+                  0.569231,
+                  0.026582
+                ],
+                "quote": "The electrolyte retained 92.0% of its initial capacity after 100 cycles."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EL-15",
+      "name": "EL-15 · 1.4 M · FEC 20%",
+      "groups": [
+        {
+          "name": "电解液组成",
+          "fields": [
+            {
+              "id": "salt",
+              "name": "锂盐",
+              "value": "LiPF₆",
+              "unit": "",
+              "evidence": {
+                "page": 17,
+                "bbox": [
+                  0.087692,
+                  0.373418,
+                  0.066154,
+                  0.027848
+                ],
+                "quote": "LiPF6"
+              }
+            },
+            {
+              "id": "concentration",
+              "name": "锂盐浓度",
+              "value": "1.4",
+              "unit": "mol/L",
+              "evidence": {
+                "page": 17,
+                "bbox": [
+                  0.675385,
+                  0.373418,
+                  0.123077,
+                  0.027848
+                ],
+                "quote": "1.4 mol L-1"
+              }
+            },
+            {
+              "id": "ec",
+              "name": "溶剂 · EC",
+              "value": "25",
+              "unit": "vol%",
+              "evidence": {
+                "page": 17,
+                "bbox": [
+                  0.675385,
+                  0.411392,
+                  0.090769,
+                  0.027848
+                ],
+                "quote": "25 vol%"
+              }
+            },
+            {
+              "id": "emc",
+              "name": "溶剂 · EMC",
+              "value": "55",
+              "unit": "vol%",
+              "evidence": {
+                "page": 17,
+                "bbox": [
+                  0.675385,
+                  0.449367,
+                  0.090769,
+                  0.027848
+                ],
+                "quote": "55 vol%"
+              }
+            },
+            {
+              "id": "fec",
+              "name": "添加剂 · FEC",
+              "value": "20",
+              "unit": "vol%",
+              "evidence": {
+                "page": 17,
+                "bbox": [
+                  0.675385,
+                  0.487342,
+                  0.090769,
+                  0.027848
+                ],
+                "quote": "20 vol%"
+              }
+            }
+          ]
+        },
+        {
+          "name": "测试条件",
+          "fields": [
+            {
+              "id": "temp",
+              "name": "测试温度",
+              "value": "35",
+              "unit": "°C",
+              "evidence": {
+                "page": 17,
+                "bbox": [
+                  0.073846,
+                  0.608861,
+                  0.313846,
+                  0.026582
+                ],
+                "quote": "Cycling tests were carried out at 35 °C."
+              }
+            },
+            {
+              "id": "voltage",
+              "name": "电压窗口",
+              "value": "2.8–4.4",
+              "unit": "V",
+              "evidence": {
+                "page": 17,
+                "bbox": [
+                  0.073846,
+                  0.640506,
+                  0.296923,
+                  0.026582
+                ],
+                "quote": "The cell voltage window was 2.8-4.4 V."
+              }
+            }
+          ]
+        },
+        {
+          "name": "性能指标",
+          "fields": [
+            {
+              "id": "retention",
+              "name": "100 圈容量保持率",
+              "value": "93.8",
+              "unit": "%",
+              "evidence": {
+                "page": 17,
+                "bbox": [
+                  0.073846,
+                  0.740506,
+                  0.569231,
+                  0.026582
+                ],
+                "quote": "The electrolyte retained 93.8% of its initial capacity after 100 cycles."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
