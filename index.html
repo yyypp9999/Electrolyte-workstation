@@ -72,6 +72,11 @@
             <select id="formulation-select"></select>
             <span id="formulation-progress"></span>
           </div>
+          <div class="entry-tools" id="entry-tools" hidden>
+            <button class="button primary" id="new-observation">＋ 新增实验</button>
+            <button class="button" id="add-fields">补录字段</button>
+            <button class="button" id="no-ce">无合格 CE</button>
+          </div>
           <div class="fields" id="fields"></div>
           <footer class="review-bar">
             <div><small>当前字段</small><strong id="current-field"></strong></div>
@@ -100,6 +105,7 @@
     <section id="library" class="panel library" aria-label="文献库" hidden>
       <header class="panel-header">
         <label class="compare-search"><span data-icon="search"></span><input id="library-search" type="search" placeholder="搜索题名、DOI 或文件名" aria-label="搜索文献"></label>
+        <button class="button" id="export-blind" hidden>导出盲标集</button>
         <button class="button" id="export-library"><span data-icon="download"></span>导出跨文献标准集</button>
       </header>
       <div id="library-table"></div>
@@ -132,14 +138,29 @@
       <footer class="dialog-footer"><button type="button" class="button" data-close="edit-dialog">取消</button><button type="submit" class="button primary">保存核查</button></footer>
     </form>
   </dialog>
+  <dialog id="observation-dialog">
+    <form id="observation-form">
+      <header class="dialog-header"><h2 id="observation-title">新增实验</h2><button type="button" class="button" data-close="observation-dialog">取消</button></header>
+      <div class="dialog-body">
+        <p class="form-help">每组对应一个配方、工况和 CE 端点。未报告的值留空。保存后请逐字段框选证据并确认。</p>
+        <div id="observation-inputs"></div>
+        <button class="button" id="more-component" type="button">＋ 组分</button>
+        <p class="error" role="alert" id="observation-error"></p>
+      </div>
+      <footer class="dialog-footer"><button class="button primary" id="save-observation">保存为待核查</button></footer>
+    </form>
+  </dialog>
   <dialog id="import-dialog">
     <form id="import-form">
       <header class="dialog-header"><h2>导入文献与抽取结果</h2><button type="button" class="icon-button" data-close="import-dialog" aria-label="关闭"><span data-icon="x"></span></button></header>
       <div class="dialog-body">
+        <label>导入方式<select id="import-mode"><option value="review">核查预填结果 · PDF + JSON</option><option value="blind">从零盲标 · 只需 PDF</option></select></label>
         <label>文献 PDF<input type="file" id="import-pdf" accept=".pdf,application/pdf" multiple required></label>
-        <label>抽取结果 JSON<input type="file" id="import-json" accept=".json,application/json" multiple required></label>
+        <label id="metadata-label" hidden>可选书目索引（仅文件名、题名和 DOI）<input id="metadata-file" type="file" accept=".json"></label>
+        <p id="blind-help" class="form-help" hidden>不加载抽取结果。可直接批量选择 PDF。请使用独立浏览器配置，避免接触预填资料。</p>
+        <div id="review-inputs"><label>抽取结果 JSON<input type="file" id="import-json" accept=".json,application/json" multiple required></label>
         <p class="form-help">可批量选择。每个 JSON 通过 filename 或与 PDF 相同的文件名配对。</p>
-        <p class="form-help"><a href="./data/demo.json?v=2" download>下载 JSON 示例</a></p>
+        <p class="form-help"><a href="./data/demo.json?v=2" download>下载 JSON 示例</a></p></div>
         <p id="import-error" class="error" role="alert"></p>
       </div>
       <footer class="dialog-footer"><button type="button" class="button" data-close="import-dialog">取消</button><button class="button primary" id="import-submit" type="submit">导入资料</button></footer>

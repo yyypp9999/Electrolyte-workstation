@@ -289,3 +289,12 @@ th[aria-sort] .sort-direction{color:var(--accent)}
   .pdf-view-actions .open-pdf{width:25px}
 }
 @media(max-width:415px){.topbar nav .nav-button{padding-inline:8px}}
+
+.entry-tools{display:flex;gap:6px;flex-wrap:wrap;padding:7px 14px;border-bottom:1px solid var(--line)}
+.entry-tools .button{font-size:12px;min-height:30px;padding:4px 9px}
+#observation-dialog{width:min(660px,95vw)}
+#observation-inputs fieldset{margin:8px 0;border:1px solid var(--line);border-radius:8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(168px,100%),1fr));gap:10px;padding:12px}
+#observation-inputs legend{font-size:13px;font-weight:700;color:var(--deep)}
+#observation-dialog .dialog-footer{position:sticky;bottom:0;background:white}
+#review-inputs .form-help{margin-top:8px}
+.library .panel-header{flex-wrap:wrap}

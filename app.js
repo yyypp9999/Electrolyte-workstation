@@ -1,3 +1,4 @@
+import { appendInputs, blindDocument, setupInputs } from './observations.js';
 import { ContinuousPages, preparePageCanvas } from './pdf-pages.js';
 import { getDocument, GlobalWorkerOptions } from './vendor/pdfjs/pdf.min.mjs';
 
@@ -226,11 +227,11 @@ function renderFields() {
     const section = element('section', undefined, 'field-group');
     const heading = element('h3');
     heading.append(group.name, element('span', String(groupFields.length), 'group-count'));
-    const originalLabel = activeDocument.data.extraction_method === 'manual' ? '录入值' : '模型抽取值';
+    const originalLabel = activeDocument.data.extraction_method === 'manual' ? '录入值' : '原始值';
     const { frame, body } = makeTable(['字段', originalLabel, '核查状态', '证据'], ['col-name', 'col-value', 'col-state', 'col-source']);
     for (const field of groupFields) {
       const row = body.insertRow();
-      row.insertCell().textContent = field.name;
+      row.insertCell().textContent = field.name + (field.manual && !activeDocument.data.blind ? ' · 补录' : '');
       const value = element('button', field.value, 'value-button');
       value.type = 'button';
       value.setAttribute('aria-label', `定位 ${field.name} ${displayValue(field.value, field.unit)}`);
@@ -248,7 +249,11 @@ function renderFields() {
     section.append(heading, frame);
     container.append(section);
   }
-  if (!rowButtons.size) container.append(element('p', '当前状态下没有字段。', 'empty'));
+  if (!rowButtons.size) {
+    const message = activeDocument.data.no_ce ? '已登记无合格 CE，导出时保留此文献。'
+      : formulations.length ? '当前状态下没有字段。' : '阅读右侧 PDF 后，点「新增实验」逐组录入。';
+    container.append(element('p', message, 'empty'));
+  }
   if (!selected || !visible(selected)) selected = activeFormulation.fields.find(visible);
   const reviewed = activeFormulation.fields.filter((field) => statusOf(field) !== 'pending').length;
   $('formulation-progress').textContent = `${reviewed} / ${activeFormulation.fields.length} 已核查`;
@@ -259,6 +264,12 @@ function renderFields() {
 }
 
 function renderSelection() {
+  $('entry-tools').hidden = !activeDocument.blob;
+  $('new-observation').disabled = drawing;
+  $('add-fields').disabled = drawing || !formulations.length;
+  $('no-ce').hidden = !activeDocument.data.blind || formulations.length > 0;
+  $('no-ce').textContent = activeDocument.data.no_ce ? '撤销零观测' : '无合格 CE';
+  $('no-ce').disabled = drawing;
   const field = currentField();
   const anchor = anchorOf(field);
   for (const [id, item] of rowButtons) item.row.classList.toggle('active', id === field?.reviewId);
@@ -267,7 +278,7 @@ function renderSelection() {
   $('confirm').disabled = !selected || included(selected) || drawing;
   $('confirm').lastChild.textContent = included(selected) ? ' 已入标准集' : ' 确认入集';
   $('locate').disabled = !anchorOf(selected) || drawing;
-  $('formulation-select').disabled = drawing;
+  $('formulation-select').disabled = drawing || !formulations.length;
   $('evidence-page').textContent = anchor ? `P.${anchor.page}` : '';
   $('quote').textContent = anchor?.quote || (anchor ? '该区域暂无文字摘录。' : '该字段暂无证据定位。');
   $('quote').title = anchor?.quote ?? '';
@@ -603,7 +614,7 @@ function renderGold() {
     target.append(element('p', '在抽取核查中确认或修正字段后，人工标注会显示在这里。', 'empty'));
     return;
   }
-  const originalLabel = activeDocument.data.extraction_method === 'manual' ? '录入值' : '模型值';
+  const originalLabel = activeDocument.data.extraction_method === 'manual' ? '录入值' : '原始值';
   const { frame, body } = makeTable(['电解液组', '字段', originalLabel, '人工值', '核查状态', '证据', '备注']);
   for (const field of accepted) {
     const review = reviewFor(field);
@@ -621,6 +632,7 @@ function renderGold() {
 }
 
 function renderLibrary() {
+  $('export-blind').hidden = !catalog.some(entry => entry.data.blind);
   const query = $('library-search').value.trim().toLocaleLowerCase();
   const entries = catalog.filter(({ data }) =>
     [data.title, data.label, data.doi, data.id, data.filename].some((value) => value?.toLocaleLowerCase().includes(query)));
@@ -640,7 +652,7 @@ function renderLibrary() {
       if (entry === activeDocument) changeView('workspace');
       else void openDocument(entry);
     };
-    const metadata = [entry.data.filename, entry.data.doi, entry.data.demo ? '模拟数据' : null].filter(Boolean).join(' · ');
+    const metadata = [entry.data.filename, entry.data.doi, entry.data.blind ? (entry.data.no_ce ? '盲标 · 零观测' : '盲标') : null, entry.data.demo ? '模拟数据' : null].filter(Boolean).join(' · ');
     cell.append(button, element('small', metadata, 'library-meta'));
     for (const value of [groups.length, allFields.length, pending, completed]) row.insertCell().textContent = value;
   }
@@ -665,7 +677,7 @@ function changeView(view) {
   $('view-description').textContent = subtitle;
   $('view-description').title = subtitle;
   if (library) renderLibrary();
-  if (view === 'workspace' && workspaceMode === 'detail' && selected) {
+  if (view === 'workspace' && workspaceMode === 'detail' && activeDocument) {
     renderSelection();
     void renderPage(anchorOf(selected)?.page ?? pageNumber, true);
   }
@@ -686,7 +698,7 @@ function updateCatalog() {
   const select = $('context-name');
   select.replaceChildren();
   for (const entry of catalog) {
-    const option = element('option', entry.data.label);
+    const option = element('option', (entry.data.blind ? '盲标 · ' : '') + entry.data.label);
     option.value = entry.key;
     option.title = entry.data.title;
     select.append(option);
@@ -703,7 +715,7 @@ function prepareFormulations(data) {
       ...group,
       fields: group.fields.map((field) => ({
         ...field,
-        reviewId: legacy ? field.id : JSON.stringify([formulation.id, field.id]),
+        reviewId: legacy || formulation.legacyReviewIds ? field.id : JSON.stringify([formulation.id, field.id]),
         formulationId: formulation.id,
         groupName: group.name,
       })),
@@ -731,7 +743,7 @@ async function openDocument(entry, readyPdf) {
   activeDocument = entry;
   try { localStorage.setItem('evidence-lab:active-document', entry.key); } catch {}
   formulations = prepareFormulations(entry.data);
-  activeFormulation = formulations[0];
+  activeFormulation = formulations[0] ?? { id: '', fields: [], groups: [] };
   selectionByForm = new Map();
   fields = formulations.flatMap((formulation) => formulation.fields);
   prepareComparison();
@@ -745,8 +757,8 @@ async function openDocument(entry, readyPdf) {
   $('fields').scrollTop = 0;
   $('status-filter').value = 'all';
   $('demo-label').hidden = !entry.data.demo && entry.data.extraction_method !== 'manual';
-  $('demo-label').textContent = entry.data.demo ? '模拟数据' : '人工转录';
-  $('edit-original-label').textContent = entry.data.extraction_method === 'manual' ? '原始录入' : '模型抽取';
+  $('demo-label').textContent = entry.data.demo ? '模拟数据' : entry.data.blind ? '独立盲标' : '人工转录';
+  $('compare-tab').disabled = !formulations.length;
   $('file-name').textContent = entry.data.filename;
   $('file-name').title = entry.data.title;
   $('view-description').textContent = entry.data.title;
@@ -1000,6 +1012,7 @@ function beginEdit(field) {
   editField = field;
   draftEvidence = anchorOf(field);
   $('edit-heading').textContent = `${activeFormulation.name} · ${field.name}`;
+  $('edit-original-label').textContent = field.manual || activeDocument.data.extraction_method === 'manual' ? '原始录入' : '模型抽取';
   $('edit-original').textContent = displayValue(field.value, field.unit);
   $('edit-status').value = statusOf(field) === 'excluded' ? 'excluded' : 'accepted';
   $('edit-value').value = review?.value ?? field.value;
@@ -1047,6 +1060,7 @@ function documentAnnotations(entry, groups, annotations) {
       field_id: field.id,
       group: field.groupName,
       field: field.name,
+      origin: field.manual || entry.data.extraction_method === 'manual' ? 'manual' : 'model',
       model: { value: field.value, unit: field.unit, evidence: field.evidence ?? null },
       human: { value: review.value, unit: review.unit, decision: review.status, note: review.note, reviewed_at: review.updatedAt },
       evidence: review.evidence ?? field.evidence,
@@ -1061,6 +1075,9 @@ function documentAnnotations(entry, groups, annotations) {
       doi: data.doi,
       source_url: data.source_url,
       extraction_method: data.extraction_method,
+      blind: Boolean(data.blind),
+      no_eligible_ce: Boolean(data.no_ce),
+      pending_fields: groups.flatMap(g => g.fields).filter(f => !annotations[f.reviewId]?.status || annotations[f.reviewId].status === 'pending').length,
     },
     records,
   };
@@ -1079,7 +1096,7 @@ function downloadAnnotations(result, filename) {
 function exportGold() {
   if (!activeDocument) return;
   const result = documentAnnotations(activeDocument, formulations, reviews);
-  if (!result.records.length) return toast('当前文献还没有入集的字段。');
+  if (!result.records.length && !result.document.no_eligible_ce) return toast('当前文献还没有入集的字段。');
   downloadAnnotations(
     { schema_version: 2, coordinates: exportCoordinates, ...result },
     `${activeDocument.data.filename.replace(/\.pdf$/i, '')}-gold.json`,
@@ -1087,13 +1104,17 @@ function exportGold() {
   toast(`已导出 ${result.records.length} 条人工标注。`);
 }
 
-function exportLibrary() {
-  const documents = catalog.map((entry) => {
+function exportLibrary(blind = false) {
+  const entries = catalog.filter(entry => Boolean(entry.data.blind) === blind);
+  const documents = entries.map((entry) => {
     const groups = prepareFormulations(entry.data);
     return documentAnnotations(entry, groups, loadReviews(entry, groups));
-  }).filter(({ records }) => records.length);
+  }).filter(({ records }) => blind || records.length);
+  if (blind && documents.some(d => !d.document.no_eligible_ce && (!d.records.some(r => r.field_id === 'ce_pct') || d.document.pending_fields))) {
+    if (!confirm('仍有文献未登记 CE 或存在待核查字段。继续导出阶段性结果？未完成文献将保留在清单中。')) return;
+  }
   if (!documents.length) return toast('文献库还没有入集的字段。');
-  downloadAnnotations({ schema_version: 1, coordinates: exportCoordinates, documents }, 'literature-gold.json');
+  downloadAnnotations({ schema_version: 1, coordinates: exportCoordinates, documents }, blind ? 'blind-gold.json' : 'literature-gold.json');
   toast(`已导出 ${documents.length} 篇文献的人工标注。`);
 }
 
@@ -1153,7 +1174,8 @@ function readImport(raw, filename, pageCount) {
 
 $('library-tab').onclick = () => { if (!drawing) changeView('library'); };
 $('library-search').oninput = renderLibrary;
-$('export-library').onclick = exportLibrary;
+$('export-library').onclick = () => exportLibrary();
+$('export-blind').onclick = () => exportLibrary(true);
 $('workspace-tab').onclick = () => { if (!drawing) changeView('workspace'); };
 $('gold-tab').onclick = () => { if (!drawing) changeView('gold'); };
 $('compare-tab').onclick = () => { if (!drawing) setWorkspaceMode('compare'); };
@@ -1301,6 +1323,8 @@ document.addEventListener('keydown', (event) => {
 $('import').onclick = () => {
   if (drawing) return;
   $('import-form').reset();
+  if (activeDocument?.data.blind) $('import-mode').value = 'blind';
+  syncImportMode();
   $('import-error').textContent = '';
   $('import-dialog').showModal();
 };
@@ -1310,18 +1334,106 @@ for (const button of document.querySelectorAll('[data-close]')) {
 $('import-dialog').addEventListener('cancel', (event) => {
   if ($('import-submit').disabled) event.preventDefault();
 });
+// Compare revisions inside a single IndexedDB transaction to avoid overwriting
+// observations entered in another tab. Never replace the original PDF blob.
+async function persistInputs(entry, next, targetId, first) {
+  const db = await database;
+  const tx = db.transaction('documents', 'readwrite');
+  const store = tx.objectStore('documents');
+  const revision = entry.revision ?? 0;
+  const saved = await new Promise((resolve, reject) => {
+    const request = store.get(entry.key);
+    let updated;
+    request.onsuccess = () => {
+      const current = request.result;
+      if (!current || (current.revision ?? 0) !== revision) return tx.abort();
+      updated = { ...current, data: next, revision: revision + 1 };
+      store.put(updated);
+    };
+    tx.oncomplete = () => resolve(updated);
+    tx.onabort = () => reject(new Error('保存失败。请检查可用空间，若其他标签页已修改此文献请刷新。'));
+  });
+  Object.assign(entry, saved);
+  if (activeDocument !== entry) return;
+  formulations = prepareFormulations(next);
+  fields = formulations.flatMap(f => f.fields);
+  $('compare-tab').disabled = !formulations.length;
+  prepareComparison();
+  renderComparison();
+  renderGold();
+  if (!targetId) return renderFields();
+  $('formulation-select').replaceChildren(...formulations.map(f => new Option(f.name, f.id)));
+  const target = formulations.find(f => f.id === targetId);
+  $('status-filter').value = 'all';
+  activateFormulation(target, target.fields.find(f => f.id === first));
+  rowButtons.get(selected.reviewId)?.row.scrollIntoView({ block: 'nearest' });
+}
+
+function startObservation(existing) {
+  const entry = activeDocument;
+  const dialog = $('observation-dialog');
+  $('observation-title').textContent = existing ? '补录字段 · ' + existing.name : '新增实验';
+  $('observation-error').textContent = '';
+  const inputs = $('observation-inputs');
+  setupInputs(inputs, existing, $('more-component'));
+  $('observation-form').onsubmit = async event => {
+    event.preventDefault();
+    if ($('save-observation').disabled) return;
+    $('save-observation').disabled = true;
+    try {
+      const { next, targetId, first } = appendInputs(entry.data, existing, inputs);
+      await persistInputs(entry, next, targetId, first);
+      dialog.close();
+      toast('已保存。请核对字段并框选原文证据。');
+    } catch (error) {
+      $('observation-error').textContent = error.message;
+    } finally {
+      $('save-observation').disabled = false;
+    }
+  };
+  dialog.showModal();
+  dialog.scrollTop = 0;
+  inputs.querySelector('input')?.focus();
+}
+
+$('new-observation').onclick = () => startObservation(null);
+$('add-fields').onclick = () => startObservation(activeFormulation);
+$('no-ce').onclick = async () => {
+  const entry = activeDocument;
+  if (entry.data.no_ce || confirm('确认已查完整篇文献且无符合范围的 CE？')) {
+    try {
+      await persistInputs(entry, { ...entry.data, no_ce: !entry.data.no_ce });
+    } catch (error) {
+      toast(error.message);
+    }
+  }
+};
+
+function syncImportMode() {
+  const blind = $('import-mode').value === 'blind';
+  $('review-inputs').hidden = blind;
+  $('import-json').disabled = blind;
+  $('metadata-label').hidden = !blind;
+  $('blind-help').hidden = !blind;
+  $('import-error').textContent = '';
+}
+
+$('import-mode').onchange = syncImportMode;
+
 function sameFileName(name) {
   return name.normalize('NFC').toLocaleLowerCase();
 }
 
-async function importPair(file, raw) {
+async function importPair(file, raw, blind = false) {
   let importedPdf;
   try {
     try { importedPdf = await loadPdf(await file.arrayBuffer()); }
     catch { throw new Error('无法读取 PDF，请使用可打开且无需密码的文件。'); }
-    const data = readImport(raw, file.name, importedPdf.numPages);
+    const data = blind ? blindDocument(file.name, raw) : readImport(raw, file.name, importedPdf.numPages);
     const fingerprint = importedPdf.fingerprints[0];
-    if (catalog.some((entry) => entry.data.id === data.id && entry.fingerprint === fingerprint)) {
+    if (catalog.some(entry => blind
+      ? entry.data.blind && (entry.fingerprint === fingerprint || entry.data.id === data.id)
+      : !entry.data.blind && entry.data.id === data.id && entry.fingerprint === fingerprint)) {
       throw new Error('该文献已在文献库中。');
     }
     const entry = { key: crypto.randomUUID(), data, blob: file, fingerprint };
@@ -1339,8 +1451,10 @@ $('import-form').onsubmit = async (event) => {
   if ($('import-submit').disabled) return;
   const files = [...$('import-pdf').files];
   const jsonFiles = [...$('import-json').files];
-  if (!files.length || !jsonFiles.length) return;
+  const blind = $('import-mode').value === 'blind';
+  if (!files.length || (!blind && !jsonFiles.length)) return;
   $('import-submit').disabled = true;
+  $('import-mode').disabled = true;
   const closeButtons = $('import-dialog').querySelectorAll('[data-close]');
   for (const button of closeButtons) button.disabled = true;
   $('import-error').textContent = '';
@@ -1348,7 +1462,34 @@ $('import-form').onsubmit = async (event) => {
   const imported = [];
   const issues = [];
   try {
-    for (const json of jsonFiles) {
+    if (blind) {
+      const index = $('metadata-file').files[0];
+      const byFile = new Map();
+      if (index) {
+        try {
+          const items = JSON.parse(await index.text());
+          if (!Array.isArray(items)) throw new Error();
+          for (const item of items) {
+            const key = sameFileName(item.filename);
+            if (!key || byFile.has(key) || Object.keys(item).some(k => !['filename','title','doi'].includes(k))) throw new Error();
+            byFile.set(key, item);
+          }
+        } catch {
+          $('import-error').textContent = '书目索引须为数组，仅含 filename、title、doi，文件名不可重复。';
+          return;
+        }
+      }
+      for (const file of files) {
+        const meta = byFile.get(sameFileName(file.name));
+        try {
+          if (index && !meta) throw new Error('书目索引缺少该文件。');
+          imported.push(await importPair(file, meta, true));
+        } catch (error) {
+          issues.push(file.name + '：' + error.message);
+        }
+      }
+    }
+    for (const json of blind ? [] : jsonFiles) {
       try {
         let raw;
         try { raw = JSON.parse(await json.text()); }
@@ -1365,10 +1506,10 @@ $('import-form').onsubmit = async (event) => {
       }
     }
     for (const file of files) {
-      if (!matched.has(file)) issues.push(`${file.name}：没有对应的 JSON。`);
+      if (!blind && !matched.has(file)) issues.push(`${file.name}：没有对应的 JSON。`);
     }
     if (imported.length) {
-      if (files.length === 1 && jsonFiles.length === 1) await openDocument(imported[0]);
+      if (files.length === 1 && (blind || jsonFiles.length === 1)) await openDocument(imported[0]);
       else {
         updateCatalog();
         changeView('library');
@@ -1382,6 +1523,7 @@ $('import-form').onsubmit = async (event) => {
     }
   } finally {
     $('import-submit').disabled = false;
+    $('import-mode').disabled = false;
     for (const button of closeButtons) button.disabled = false;
   }
 };
